@@ -1,3 +1,15 @@
+[project]
+name = "folio-resume-improvement"
+version = "1.0.0"
+requires-python = ">=3.9"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "openai>=1.30,<2",
+    "pypdf>=4,<6",
+    "python-multipart>=0.0.20,<1",
+    "uvicorn[standard]>=0.30,<1",
+]
+
 [tool.vercel]
 entrypoint = "app:app"
 
