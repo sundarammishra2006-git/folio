@@ -13,7 +13,7 @@ from resume_analyzer import analyze_resume, extract_pdf_text
 
 
 app = FastAPI(title="Resume Improvement API")
-MAX_PDF_SIZE = 10 * 1024 * 1024
+MAX_PDF_SIZE = 4 * 1024 * 1024
 FRONTEND_DIST = Path(__file__).parent / "frontend" / "dist"
 
 
@@ -52,12 +52,15 @@ def health():
 
 
 @app.post("/api/analyze")
-async def analyze(file: UploadFile = File(...), target_role: str = Form("")):
+async def analyze(
+    file: UploadFile = File(...),
+    target_role: str = Form("", max_length=20_000),
+):
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Upload a PDF resume.")
     pdf_bytes = await file.read(MAX_PDF_SIZE + 1)
     if len(pdf_bytes) > MAX_PDF_SIZE:
-        raise HTTPException(status_code=413, detail="PDF must be 10 MB or smaller.")
+        raise HTTPException(status_code=413, detail="PDF must be 4 MB or smaller.")
     if not pdf_bytes.startswith(b"%PDF-"):
         raise HTTPException(status_code=400, detail="The uploaded file is not a valid PDF.")
     try:
